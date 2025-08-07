@@ -1,7 +1,6 @@
 # 目录
 
 - [主页](Home)
-- [快速开始](Guide/QuickStart)
-- [安装教程](Guide/Installation)
-- [进阶配置](Guide/Advanced)
-- [FAQ](FAQ)
+- [氮化物涂层缺陷动力学](Defect Dynamics in Metal Nitride Coatings)
+- [富镍正极材料](Ni-rich Cathodes)
+- [深度学习势函数](Deep Potential)
