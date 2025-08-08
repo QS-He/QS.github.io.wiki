@@ -77,10 +77,10 @@ $$
 
 ### 4.1 神经网络映射
 $$
-E_i = \mathcal N_i(\mathbf D_i), \qquad
-E = \sum_i \mathcal N_i(\mathbf D_i)
+E_i = \mathcal N(\mathbf D_i), \qquad
+E = \sum_i E_i
 $$
-- $\mathcal N_i$：共享权重的 **深度前馈网络**（DNN）。
+- **$\mathcal N$**：共享权重的 **深度前馈网络（DNN）**，输入为描述子 $\mathbf D_i$，输出为原子能量 $E_i$。
 
 ### 4.2 解析力
 $$
