@@ -36,39 +36,35 @@ $$
 
 ### 3.1 旋转对称性：三角函数嵌入
 将笛卡尔坐标转换为 **旋转不变** 的径向-角向特征：
-$$
-\mathbf R_i = \Bigl(
-\underbrace{\frac{1}{r_{i1}}, \frac{x_{i1}}{r_{i1}^2}, \frac{y_{i1}}{r_{i1}^2}, \frac{z_{i1}}{r_{i1}^2}}_{\text{第1邻居}};
-\underbrace{\frac{1}{r_{i2}}, \frac{x_{i2}}{r_{i2}^2}, \frac{y_{i2}}{r_{i2}^2}, \frac{z_{i2}}{r_{i2}^2}}_{\text{第2邻居}};
-\cdots
-\Bigr)
-$$
+$
+\mathbf{R}_i = \Bigl( \underbrace{\frac{1}{r_{i1}},\ \frac{x_{i1}}{r_{i1}^2},\ \frac{y_{i1}}{r_{i1}^2},\ \frac{z_{i1}}{r_{i1}^2}}_{\text{第1邻居}};\ \underbrace{\frac{1}{r_{i2}},\ \frac{x_{i2}}{r_{i2}^2},\ \frac{y_{i2}}{r_{i2}^2},\ \frac{z_{i2}}{r_{i2}^2}}_{\text{第2邻居}};\ \cdots \Bigr)
+$
 
 ### 3.2 神经网络嵌入
 对每条邻居键应用 **共享权重网络** $G_k$：
-$$
-\mathbf g_i = \bigl(
-G_1(r_{i1}), G_2(r_{i1}), G_3(r_{i1}), \dots;
-G_1(r_{i2}), G_2(r_{i2}), G_3(r_{i2}), \dots;
-\cdots
-\bigr)
-$$
+$
+\mathbf{g}_i = \bigl( G_1(r_{i1}),\ G_2(r_{i1}),\ G_3(r_{i1}),\ \dots;\ G_1(r_{i2}),\ G_2(r_{i2}),\ G_3(r_{i2}),\ \dots;\ \cdots \bigr)
+$
 
 ### 3.3 交换对称性：矩阵乘法
-$$
-\begin{aligned}
-(\mathbf R_i^\mathsf T \mathbf g_i)_{1k} &= \sum_j G_k(r_{ij})\frac{1}{r_{ij}^2} \\
-(\mathbf R_i^\mathsf T \mathbf g_i)_{2k} &= \sum_j G_k(r_{ij})\frac{x_{ij}}{r_{ij}^2} \\
-(\mathbf R_i^\mathsf T \mathbf g_i)_{3k} &= \sum_j G_k(r_{ij})\frac{y_{ij}}{r_{ij}^2} \\
-(\mathbf R_i^\mathsf T \mathbf g_i)_{4k} &= \sum_j G_k(r_{ij})\frac{z_{ij}}{r_{ij}^2}
-\end{aligned}
-$$
+$
+(\mathbf{R}_i^\mathsf{T} \mathbf{g}_i)_{1k} = \sum_j G_k(r_{ij})\frac{1}{r_{ij}^2}
+$ <br>
+$
+(\mathbf{R}_i^\mathsf{T} \mathbf{g}_i)_{2k} = \sum_j G_k(r_{ij})\frac{x_{ij}}{r_{ij}^2}
+$ <br>
+$
+(\mathbf{R}_i^\mathsf{T} \mathbf{g}_i)_{3k} = \sum_j G_k(r_{ij})\frac{y_{ij}}{r_{ij}^2}
+$ <br>
+$
+(\mathbf{R}_i^\mathsf{T} \mathbf{g}_i)_{4k} = \sum_j G_k(r_{ij})\frac{z_{ij}}{r_{ij}^2}
+$
 - 求和形式天然满足 **交换对称性**（邻居顺序无关）。
 
 ### 3.4 最终描述子
-$$
-\mathbf D_i = (\mathbf g_i^\mathsf T \mathbf R_i)\,(\mathbf R_i^\mathsf T \mathbf g_i)
-$$
+$
+\mathbf{D}_i = (\mathbf{g}_i^\mathsf{T} \mathbf{R}_i)\,(\mathbf{R}_i^\mathsf{T} \mathbf{g}_i)
+$
 - 维度固定，与邻居数无关 → 保证 **可扩展性**。
 
 ---
@@ -76,16 +72,15 @@ $$
 ## 4 势函数与力的解析形式
 
 ### 4.1 神经网络映射
-$$
-E_i = \mathcal N(\mathbf D_i), \qquad
-E = \sum_i E_i
-$$
+$
+E_i = \mathcal{N}(\mathbf{D}_i), \qquad E = \sum_i E_i
+$
 - **$\mathcal N$**：共享权重的 **深度前馈网络（DNN）**，输入为描述子 $\mathbf D_i$，输出为原子能量 $E_i$。
 
 ### 4.2 解析力
-$$
-\mathbf F_i = -\nabla_{\mathbf r_i}E
-$$
+$
+\mathbf{F}_i = -\nabla_{\mathbf{r}_i}E
+$
 - 网络可微，**自动微分** 直接给出解析力，满足能量-力一致性。
 
 ---
@@ -98,9 +93,9 @@ $$
 | 力误差 | $p_f\sum_i(\mathbf F_i - \hat{\mathbf F}_i)^2$ | $p_f \sim 1.0$ | 梯度匹配，防止过拟合 |
 
 总损失：
-$$
-\mathcal L = p_e(E - \hat E)^2 + p_f\sum_i\|\mathbf F_i - \hat{\mathbf F}_i\|^2
-$$
+$
+\mathcal{L} = p_e(E - \hat{E})^2 + p_f\sum_i\lVert\mathbf{F}_i - \hat{\mathbf{F}}_i\rVert^2
+$
 
 ---
 
