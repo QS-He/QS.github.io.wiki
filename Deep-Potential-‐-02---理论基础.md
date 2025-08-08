@@ -79,7 +79,7 @@ $
 
 ### 4.2 解析力
 $
-\mathbf{F}_i = -\nabla_{\mathbf{r}_i}E
+\mathbf{F}i = -\nabla{\mathbf{r}_i}E
 $
 - 网络可微，**自动微分** 直接给出解析力，满足能量-力一致性。
 
@@ -94,7 +94,7 @@ $
 
 总损失：
 $
-\mathcal{L} = p_e(E - \hat{E})^2 + p_f\sum_i\lVert\mathbf{F}_i - \hat{\mathbf{F}}_i\rVert^2
+L = p_e(E - \hat E)^2 + p_f\sum_i(\mathbf F_i - \hat{\mathbf F}_i)^2
 $
 
 ---
